@@ -1,0 +1,148 @@
+{
+  "name": "My email agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -320,
+        -16
+      ],
+      "id": "b4dec470-34b9-4b02-9ca9-0da7d1cef20a",
+      "name": "When chat message received",
+      "webhookId": "08c236f2-616c-4032-ac14-d7747b103123"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -96,
+        -16
+      ],
+      "id": "97d720b0-1a32-42e7-ab02-51d013cbad76",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        192
+      ],
+      "id": "0e27d7f3-8275-4368-a370-904e30101fca",
+      "name": "Mistral Cloud Chat Model",
+      "notesInFlow": false,
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "oesZyPJ4nj540JVp",
+          "name": "Mistral Cloud account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -96,
+        192
+      ],
+      "id": "a516ead1-31f3-4958-988a-e3e2fa63f3e9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        192
+      ],
+      "id": "c9500212-c430-44d8-9471-07d31d4c7956",
+      "name": "Send a message in Gmail",
+      "webhookId": "cb855200-e2cd-4e62-8020-72675185528d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "jnh4GCNCst6TWDsr",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "bdf5d1ec-9e58-437e-bf3b-f0d0b56b29e4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e65115f38281e15ada3d71484713ef0f1373c59b13066d29b63864a2dda5fbb0"
+  },
+  "id": "shYTYZOkL34ZZiDE",
+  "tags": []
+}
